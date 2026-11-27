@@ -9,15 +9,15 @@ interface Props {
 
 const AddTaskForm = ({ currentTask, onChange, onAdd }: Props) => {
     return (
-        <form className="add-task-form" onSubmit={onAdd}>
+        <form className='addTaskForm' onSubmit={onAdd}>
             <input
-                type="text"
-                className="add-task-input"
-                placeholder="Add new task"
+                type='text'
+                className='addTaskInput'
+                placeholder='Add new task'
                 value={currentTask}
                 onChange={onChange}
             />
-            <button type="submit" className="add-task-btn">
+            <button type='submit' className='addTaskBtn'>
                 Add
             </button>
         </form>

@@ -33,14 +33,34 @@
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
 }
 
-.task-text {
+.taskLabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-grow: 1;
+    min-width: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.taskCheckbox {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #4f46e5;
+}
+
+.taskText {
     font-size: 15px;
     line-height: 1.4;
     color: #1e293b;
     word-break: break-word;
+    transition: color 0.2s ease;
 }
 
-.task-delete-btn {
+.taskDeleteBtn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -63,19 +83,36 @@
             filter 0.2s ease;
 }
 
-.task-delete-btn:hover {
+.taskDeleteBtn:hover {
     background-color: #fee2e2;
     opacity: 1;
     filter: grayscale(0%);
     transform: scale(1.1) rotate(-8deg);
 }
 
-.task-delete-btn:active {
+.taskDeleteBtn:active {
     background-color: #fecaca;
     transform: scale(0.92) rotate(0deg);
 }
 
-.task-delete-btn:focus-visible {
+.taskDeleteBtn:focus-visible {
     outline: 2px solid #ef4444;
     outline-offset: 2px;
+}
+
+.taskDone {
+    background-color: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+.taskDone:hover {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: none;
+    box-shadow: none;
+}
+
+.taskDone .taskText {
+    text-decoration: line-through;
+    color: #94a3b8;
 }

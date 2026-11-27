@@ -10,7 +10,7 @@
             0 20px 30px -10px rgba(15, 23, 42, 0.1);
 }
 
-.tasks-list {
+.tasksList {
     display: flex;
     flex-direction: column;
     gap: 12px;

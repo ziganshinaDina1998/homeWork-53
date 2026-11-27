@@ -2,14 +2,28 @@ import './Task.css';
 
 interface Props {
     text: string;
+    isDone: boolean;
+    onToggle: () => void;
     onDelete: () => void;
 }
 
-const Task = ({ text, onDelete }: Props) => {
+const Task = ({ text, isDone, onToggle, onDelete }: Props) => {
     return (
-        <div className="task">
-            <span className="task-text">{text}</span>
-            <button type="button" className="task-delete-btn" onClick={onDelete}>
+        <div className={`task ${isDone ? 'taskDone' : ''}`}>
+            <label className='taskLabel'>
+                <input
+                    type='checkbox'
+                    className='taskCheckbox'
+                    checked={isDone}
+                    onChange={onToggle}
+                />
+                <span className='taskText'>{text}</span>
+            </label>
+            <button
+                type='button'
+                className='taskDeleteBtn'
+                onClick={onDelete}
+            >
                 🗑️
             </button>
         </div>
